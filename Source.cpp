@@ -12,6 +12,7 @@ void  inputValidation(T& value) {
         cin >> value;
     }
 }
+void pickCard();
 
 class Players {
 private:
@@ -41,7 +42,7 @@ public:
     void addAmount(int n) { amount += n; }
     void minusAmount(int n) { amount -= n; }
     void displayAmount() const {
-        cout << " Remaining Amount-----> " << amount << endl;
+        cout<<"Player "<<name << ": Remaining Amount-----> " << amount << endl;
     }
     
     void giveRent(Players players[], int n,int currentPlayer) {
@@ -67,6 +68,7 @@ public:
             cout << "1) Press A to Add amount or Press M to Minus amount!" << endl;
             cout << "2) Press R to Give Rent!" << endl;
             cout << "3) Press N to do nothing!" << endl;
+            cout << "4) Press C to pick cards!" << endl;
 
             char choice;
             cout << "Choice: ";
@@ -100,8 +102,13 @@ public:
                     displayAmount();
                     mistake = false;
                 }
+                else if (choice == 'c') {
+                    pickCard();
+                    displayAmount();
+                    mistake = false;
+                }
                 else {
-                    cout << "Invalid Choice! Choose A, M, R or N: "; cin >> choice;
+                    cout << "Invalid Choice! Choose A, M, R, C or N: "; cin >> choice;
                     mistake = true;
                 }
 
@@ -111,6 +118,60 @@ public:
 
 
 };
+
+void pickCard() {
+    string chanceCards[] = {
+    "Advance to Go ",
+    "Advance to MAYFAIR",
+    "Advance to PALL MALL. If you pass Go, collect $200",
+    "Advance to TRAFALGAR SQUARE If you pass Go, collect $200.",
+    "You are assessed for street repairs - $40 per Hourse, $115 per Hotel",
+    "Bank pays you dividend of $50",
+    "Get Out of Jail Free - This card may be kept until needed, or traded",
+    "Pay School Fees of $150",
+    "Go Back 3 Spaces",
+    "Go to Jail – Go directly to Jail – Do not pass Go, do not collect $200",
+    "Make general repairs on all your property - For each house pay $25 - For each hotel pay $100",
+    "\"Drunk In Charge\" Fine $20",
+    "Take a trip to MARYLEBONE STATION- If you pass Go, collect $200",
+    "Speeding Fine $15",
+    "Your building loan matures - Collect $150",
+    "You have won a Crossword Competition - Collect $100"
+    };
+    string communityChest[] = {
+   "Advance to Go ",
+   "It is your birthday Collect $10 from each player.",
+   "Income Tax Refund Collect $20",
+   "Pay Hospital $100",
+   "Pay a $10 Fine or Take a Chance",
+   "Bank error in your favour - Collect $200.",
+   "Get Out of Jail Free - This card may be kept until needed, or traded",
+   "From sale of stock you get $50.",
+   "Go to Jail – Go directly to Jail – Do not pass Go, do not collect $200",
+   "Doctors Fee - Pay $50",
+   "You inherit $100",
+   "You won a Second Prize in a Beauty Contest - Collect $10",
+   "Receive Profit on 7% Preference Shares $25",
+   "Pay your Insurance Premium $50",
+   "Annuity Matures - Collect $100",
+   "Go Back to OLD KENT ROAD."
+    };
+    char choice;
+    cout << "Pick one: Community Chest(u), Chance Card(h): "; cin >> choice;
+    if (choice == 'u') {
+        static int count1 = 0;
+        cout << communityChest[count1] << endl;
+        count1++;
+        if (count1 == sizeof(communityChest) / sizeof(string)) count1 = 0;
+    }
+    else if (choice == 'h') {
+        static int count2 = 0;
+        cout << chanceCards[count2] << endl;
+        count2++;
+        if (count2 == sizeof(chanceCards) / sizeof(string)) count2 = 0;
+    }
+
+}
 
 void displayTable(const Players player[], int n) {
     cout << "\n+----------+----------+" << endl;
@@ -147,8 +208,7 @@ int LastIndex() {
     return lastIndex;
 }
 void gameHistory(string winner,int Round, int Amount) {
-    char choice;
-     int index;  
+     char choice;int index;  
     ofstream write("Monopoly Data.txt", ios::app);
 
     if (!write) {
@@ -228,12 +288,12 @@ int main() {
             }
 
         }
-        if (bankruptCount >= playerCount - 1) { //, player names in rent, random card
+        if (bankruptCount >= playerCount - 1) { 
             state = false;
         }
         gameRound++;
     }
-    string winner; int wRound, wAmount;
+    string winner; int wRound=0, wAmount=0;
     for (int i = 0; i < playerCount; i++)
     {
         if (players[i].getAmount() > 0) {
